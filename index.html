@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="en">
 <head>
@@ -27,6 +28,7 @@ button{width:100%;border:0;border-radius:12px;padding:15px 16px;font-size:14px;f
 .primary{background:linear-gradient(90deg,#20c9e8,#47e5cf);color:#04111b;box-shadow:0 8px 24px #20c9e833}
 .primary:disabled{opacity:.48;cursor:not-allowed;box-shadow:none}
 .secondary{margin-top:10px;background:#18273d;border:1px solid #314760;color:#dceaff}
+.secondary:disabled{opacity:.4;cursor:not-allowed}
 .note{font-size:11px;color:var(--muted);line-height:1.6;text-align:center;margin:16px 4px 0}
 .message{min-height:20px;text-align:center;font-size:12px;color:#ffd27b;margin-top:12px}
 .footer{text-align:center;color:#647891;font-size:10px;letter-spacing:1.2px;margin-top:18px}
@@ -40,76 +42,139 @@ button{width:100%;border:0;border-radius:12px;padding:15px 16px;font-size:14px;f
     <h1>VIROX SENSI PRO</h1>
     <div class="sub">SECURE ACCESS KEY SERVER</div>
   </header>
+
   <section class="card">
     <div class="status"><span class="dot"></span> KEY SERVER INTERFACE</div>
+
     <h2>Generate Your Access Key</h2>
     <p class="desc">Request a unique access key. Your key will be issued by the VIROX server.</p>
+
     <div class="keybox">
       <div class="keylabel">YOUR ACCESS KEY</div>
       <div id="key" class="key empty">Your key will appear here</div>
     </div>
+
     <button id="generate" class="primary">GENERATE NEW KEY</button>
     <button id="copy" class="secondary" disabled>COPY KEY</button>
-    <div id="message" class="message" role="status">Server connection is not configured yet.</div>
-    <div style="text-align:center"><span class="pill">1-MINUTE GENERATION COOLDOWN</span></div>
-    <p class="note">Keys must be generated and cooldowns enforced by the server. This page is the frontend only; it does not create valid keys by itself.</p>
+
+    <div id="message" class="message" role="status">Ready to generate your access key.</div>
+
+    <div style="text-align:center">
+      <span class="pill">1-MINUTE GENERATION COOLDOWN</span>
+    </div>
+
+    <p class="note">Each access key is valid for 60 seconds and can only be used once. Keep your key private.</p>
   </section>
+
   <footer class="footer">VIROX SENSI PRO · KEY MANAGEMENT</footer>
 </main>
-<script>
-/*
-  FRONTEND READY FOR BACKEND.
-  Once the Worker endpoint is added, set GENERATE_ENDPOINT to its exact URL.
-  Expected response: { success: true, key: "....", cooldownSeconds: 60 }
-  The Worker must enforce cooldown and key uniqueness server-side.
-*/
-const GENERATE_ENDPOINT = "";
-const keyEl=document.getElementById("key");
-const messageEl=document.getElementById("message");
-const generateBtn=document.getElementById("generate");
-const copyBtn=document.getElementById("copy");
-let currentKey="";
-let timer=null;
 
-function startCooldown(seconds){
-  let left=seconds;
-  generateBtn.disabled=true;
-  const tick=()=>{
-    generateBtn.textContent=`TRY AGAIN IN ${left}s`;
-    if(left<=0){clearInterval(timer);timer=null;generateBtn.disabled=false;generateBtn.textContent="GENERATE NEW KEY";return;}
+<script>
+const GENERATE_ENDPOINT =
+"https://virox-key-backend.ayashsirimusic09.workers.dev/api/generate";
+
+const keyEl = document.getElementById("key");
+const messageEl = document.getElementById("message");
+const generateBtn = document.getElementById("generate");
+const copyBtn = document.getElementById("copy");
+
+let currentKey = "";
+let timer = null;
+
+function showMessage(message) {
+  messageEl.textContent = message;
+}
+
+function startCooldown(seconds) {
+  if (timer) clearInterval(timer);
+
+  let left = Math.max(1, Number(seconds) || 60);
+  generateBtn.disabled = true;
+
+  const tick = () => {
+    generateBtn.textContent = `TRY AGAIN IN ${left}s`;
+
+    if (left <= 0) {
+      clearInterval(timer);
+      timer = null;
+      generateBtn.disabled = false;
+      generateBtn.textContent = "GENERATE NEW KEY";
+      return;
+    }
+
     left--;
   };
+
   tick();
-  timer=setInterval(tick,1000);
+  if (left > 0) timer = setInterval(tick, 1000);
 }
-generateBtn.addEventListener("click",async()=>{
-  if(!GENERATE_ENDPOINT){
-    messageEl.textContent="Key server backend is not connected yet. No key was generated.";
-    return;
-  }
-  generateBtn.disabled=true;
-  generateBtn.textContent="GENERATING...";
-  messageEl.textContent="Contacting secure server...";
-  try{
-    const response=await fetch(GENERATE_ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({})});
-    const data=await response.json();
-    if(!response.ok||!data.success) throw new Error(data.message||"Key generation failed.");
-    currentKey=data.key;
-    keyEl.textContent=currentKey;
+
+generateBtn.addEventListener("click", async () => {
+  generateBtn.disabled = true;
+  generateBtn.textContent = "GENERATING...";
+  copyBtn.disabled = true;
+  showMessage("Contacting secure server...");
+
+  try {
+    const response = await fetch(GENERATE_ENDPOINT, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({})
+    });
+
+    const data = await response.json();
+
+    if (response.status === 429) {
+      showMessage("Please wait before generating another key.");
+      startCooldown(data.cooldownSeconds || 60);
+      return;
+    }
+
+    if (!response.ok || !data.success || !data.key) {
+      throw new Error(data.error || "Key generation failed.");
+    }
+
+    currentKey = data.key;
+
+    keyEl.textContent = currentKey;
     keyEl.classList.remove("empty");
-    copyBtn.disabled=false;
-    messageEl.textContent="Key generated successfully.";
-    startCooldown(Number(data.cooldownSeconds)||60);
-  }catch(error){
-    messageEl.textContent=error.message||"Unable to connect to key server.";
-    generateBtn.disabled=false;
-    generateBtn.textContent="GENERATE NEW KEY";
+
+    copyBtn.disabled = false;
+
+    showMessage("Key generated successfully. Copy your key now.");
+
+    startCooldown(data.cooldownSeconds || 60);
+
+  } catch (error) {
+    showMessage(error.message || "Unable to connect to key server.");
+    generateBtn.disabled = false;
+    generateBtn.textContent = "GENERATE NEW KEY";
   }
 });
-copyBtn.addEventListener("click",async()=>{
-  if(!currentKey)return;
-  try{await navigator.clipboard.writeText(currentKey);messageEl.textContent="Key copied.";}
-  catch{messageEl.textContent="Copy not available in this browser. Select the key manually.";}
+
+copyBtn.addEventListener("click", async () => {
+  if (!currentKey) return;
+
+  try {
+    await navigator.clipboard.writeText(currentKey);
+    showMessage("Key copied successfully. Now login to your app.");
+  } catch (error) {
+    const textArea = document.createElement("textarea");
+    textArea.value = currentKey;
+    document.body.appendChild(textArea);
+    textArea.select();
+
+    try {
+      document.execCommand("copy");
+      showMessage("Key copied successfully.");
+    } catch {
+      showMessage("Copy failed. Please select and copy the key manually.");
+    }
+
+    textArea.remove();
+  }
 });
 </script>
 </body>
