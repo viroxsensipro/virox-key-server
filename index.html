@@ -6,134 +6,498 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#080d19">
 <title>VIROX SENSI PRO — Key Server</title>
+
 <style>
-:root{color-scheme:dark;--bg:#080d19;--panel:#101a2c;--line:#263852;--cyan:#36d9f5;--muted:#91a2ba;--green:#48e0a0}
+:root{
+  color-scheme:dark;
+  --bg:#080d19;
+  --panel:#101a2c;
+  --line:#263852;
+  --cyan:#36d9f5;
+  --muted:#91a2ba;
+  --green:#48e0a0;
+  --red:#ff647c;
+}
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;font-family:Inter,system-ui,Arial,sans-serif;background:radial-gradient(ellipse at 50% 0%,#142744 0%,#080d19 58%);color:#f5f8ff;display:flex;align-items:center;justify-content:center;padding:22px}
+
+body{
+  margin:0;
+  min-height:100vh;
+  font-family:Inter,system-ui,Arial,sans-serif;
+  background:radial-gradient(ellipse at 50% 0%,#142744 0%,#080d19 58%);
+  color:#f5f8ff;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:22px;
+}
+
 .wrap{width:min(100%,440px)}
+
 .brand{text-align:center;margin-bottom:22px}
-.logo{width:76px;height:76px;margin:0 auto 13px;border-radius:24px;border:1px solid #3b6685;background:linear-gradient(145deg,#142e4a,#0b1424);box-shadow:0 0 32px #20c8ed22;display:grid;place-items:center;font-weight:900;font-size:25px;letter-spacing:-2px;color:var(--cyan)}
+
+.logo{
+  width:76px;height:76px;
+  margin:0 auto 13px;
+  border-radius:24px;
+  border:1px solid #3b6685;
+  background:linear-gradient(145deg,#142e4a,#0b1424);
+  box-shadow:0 0 32px #20c8ed22;
+  display:grid;place-items:center;
+  font-weight:900;font-size:25px;
+  letter-spacing:-2px;color:var(--cyan)
+}
+
 h1{font-size:24px;letter-spacing:1.5px;margin:0}
 .sub{color:var(--muted);font-size:13px;margin-top:7px}
-.card{background:linear-gradient(180deg,#111e32,#0d1626);border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:0 22px 70px #0008}
-.status{display:flex;align-items:center;justify-content:center;gap:8px;color:var(--green);font-size:12px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;margin-bottom:20px}
-.dot{width:8px;height:8px;background:var(--green);border-radius:50%;box-shadow:0 0 12px var(--green)}
+
+.card{
+  background:linear-gradient(180deg,#111e32,#0d1626);
+  border:1px solid var(--line);
+  border-radius:22px;
+  padding:22px;
+  box-shadow:0 22px 70px #0008
+}
+
+.status{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  color:var(--green);
+  font-size:12px;
+  font-weight:800;
+  letter-spacing:1.2px;
+  text-transform:uppercase;
+  margin-bottom:20px
+}
+
+.dot{
+  width:8px;height:8px;
+  background:var(--green);
+  border-radius:50%;
+  box-shadow:0 0 12px var(--green)
+}
+
 h2{text-align:center;font-size:20px;margin:0 0 8px}
-.desc{text-align:center;color:var(--muted);font-size:13px;line-height:1.6;margin:0 auto 22px;max-width:310px}
-.keybox{background:#080f1c;border:1px dashed #34506c;border-radius:14px;padding:18px 12px;text-align:center;margin-bottom:14px}
-.keylabel{font-size:10px;letter-spacing:1.8px;color:var(--muted);font-weight:800}
-.key{font-family:ui-monospace,monospace;font-size:19px;letter-spacing:1px;font-weight:800;margin-top:12px;overflow-wrap:anywhere;color:#f6fbff}
-.key.empty{color:#6e8098;font-size:14px;letter-spacing:0;font-family:inherit;font-weight:500}
-button{width:100%;border:0;border-radius:12px;padding:15px 16px;font-size:14px;font-weight:900;letter-spacing:.7px;cursor:pointer;transition:.18s}
-.primary{background:linear-gradient(90deg,#20c9e8,#47e5cf);color:#04111b;box-shadow:0 8px 24px #20c9e833}
-.primary:disabled{opacity:.48;cursor:not-allowed;box-shadow:none}
-.secondary{margin-top:10px;background:#18273d;border:1px solid #314760;color:#dceaff}
+
+.desc{
+  text-align:center;
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.6;
+  margin:0 auto 22px;
+  max-width:310px
+}
+
+.keybox{
+  background:#080f1c;
+  border:1px dashed #34506c;
+  border-radius:14px;
+  padding:18px 12px;
+  text-align:center;
+  margin-bottom:14px
+}
+
+.keylabel{
+  font-size:10px;
+  letter-spacing:1.8px;
+  color:var(--muted);
+  font-weight:800
+}
+
+.key{
+  font-family:ui-monospace,monospace;
+  font-size:19px;
+  letter-spacing:1px;
+  font-weight:800;
+  margin-top:12px;
+  overflow-wrap:anywhere;
+  color:#f6fbff
+}
+
+.key.empty{
+  color:#6e8098;
+  font-size:14px;
+  letter-spacing:0;
+  font-family:inherit;
+  font-weight:500
+}
+
+button{
+  width:100%;
+  border:0;
+  border-radius:12px;
+  padding:15px 16px;
+  font-size:14px;
+  font-weight:900;
+  letter-spacing:.7px;
+  cursor:pointer;
+  transition:.18s
+}
+
+.primary{
+  background:linear-gradient(90deg,#20c9e8,#47e5cf);
+  color:#04111b;
+  box-shadow:0 8px 24px #20c9e833
+}
+
+.primary:disabled{opacity:.48;cursor:not-allowed}
+
+.secondary{
+  margin-top:10px;
+  background:#18273d;
+  border:1px solid #314760;
+  color:#dceaff
+}
+
 .secondary:disabled{opacity:.4;cursor:not-allowed}
-.note{font-size:11px;color:var(--muted);line-height:1.6;text-align:center;margin:16px 4px 0}
-.message{min-height:20px;text-align:center;font-size:12px;color:#ffd27b;margin-top:12px}
-.footer{text-align:center;color:#647891;font-size:10px;letter-spacing:1.2px;margin-top:18px}
-.pill{display:inline-block;border:1px solid #34506c;border-radius:99px;padding:5px 10px;color:#b9cce2;font-size:10px;margin-top:12px}
+
+.note{
+  font-size:11px;
+  color:var(--muted);
+  line-height:1.6;
+  text-align:center;
+  margin:16px 4px 0
+}
+
+.message{
+  min-height:20px;
+  text-align:center;
+  font-size:12px;
+  color:#ffd27b;
+  margin-top:12px;
+  line-height:1.6
+}
+
+.footer{
+  text-align:center;
+  color:#647891;
+  font-size:10px;
+  letter-spacing:1.5px;
+  margin-top:18px;
+  font-weight:800
+}
+
+.pill{
+  display:inline-block;
+  border:1px solid #34506c;
+  border-radius:99px;
+  padding:5px 10px;
+  color:#b9cce2;
+  font-size:10px;
+  margin-top:12px
+}
+
+.hidden{display:none!important}
+
+.used-icon{
+  width:66px;height:66px;
+  border-radius:50%;
+  border:2px solid var(--red);
+  color:var(--red);
+  display:grid;
+  place-items:center;
+  font-size:32px;
+  font-weight:800;
+  margin:5px auto 20px;
+  box-shadow:0 0 24px #ff647c22
+}
+
+.used-title{
+  text-align:center;
+  color:var(--red);
+  font-size:22px;
+  font-weight:900;
+  margin:0 0 14px
+}
+
+.used-desc{
+  color:#c0ccdc;
+  text-align:center;
+  font-size:13px;
+  line-height:1.8;
+  margin:0 0 22px
+}
+
+.used-note{
+  background:#211923;
+  border:1px solid #643344;
+  border-radius:13px;
+  padding:14px;
+  color:#e5b9c2;
+  font-size:12px;
+  line-height:1.7;
+  text-align:center;
+  margin-bottom:20px
+}
+
+.error-status{color:var(--red)}
+.error-status .dot{
+  background:var(--red);
+  box-shadow:0 0 12px var(--red)
+}
+
+.timer{
+  color:var(--cyan);
+  font-size:12px;
+  text-align:center;
+  margin:12px 0 0;
+  font-weight:800
+}
+
+@media(max-width:420px){
+  body{padding:18px}
+  .card{padding:20px}
+  h1{font-size:22px}
+}
 </style>
 </head>
+
 <body>
 <main class="wrap">
-  <header class="brand">
-    <div class="logo">V</div>
-    <h1>VIROX SENSI PRO</h1>
-    <div class="sub">SECURE ACCESS KEY SERVER</div>
-  </header>
 
-  <section class="card">
-    <div class="status"><span class="dot"></span> KEY SERVER INTERFACE</div>
+<header class="brand">
+  <div class="logo">V</div>
+  <h1>VIROX SENSI PRO</h1>
+  <div class="sub">SECURE ACCESS KEY SERVER</div>
+</header>
 
-    <h2>Generate Your Access Key</h2>
-    <p class="desc">Request a unique access key. Your key will be issued by the VIROX server.</p>
+<!-- KEY REVEAL SCREEN -->
+<section class="card" id="keyScreen">
 
-    <div class="keybox">
-      <div class="keylabel">YOUR ACCESS KEY</div>
-      <div id="key" class="key empty">Your key will appear here</div>
+  <div class="status">
+    <span class="dot"></span>
+    KEY SERVER INTERFACE
+  </div>
+
+  <h2>Generate Your Access Key</h2>
+
+  <p class="desc">
+    Your secure verification link is being checked.
+    Please wait while the server processes your request.
+  </p>
+
+  <div class="keybox">
+    <div class="keylabel">YOUR ACCESS KEY</div>
+    <div id="key" class="key empty">
+      Waiting for verification...
     </div>
+  </div>
 
-    <button id="generate" class="primary">GENERATE NEW KEY</button>
-    <button id="copy" class="secondary" disabled>COPY KEY</button>
+  <button id="copy" class="secondary" disabled>
+    COPY KEY
+  </button>
 
-    <div id="message" class="message" role="status">Ready to generate your access key.</div>
+  <div id="message" class="message" role="status">
+    Connecting to secure key server...
+  </div>
 
-    <div style="text-align:center">
-      <span class="pill">1-MINUTE GENERATION COOLDOWN</span>
-    </div>
+  <div id="keyTimer" class="timer hidden"></div>
 
-    <p class="note">Each access key is valid for 60 seconds and can only be used once. Keep your key private.</p>
-  </section>
+  <div style="text-align:center">
+    <span class="pill">3-MINUTE KEY VALIDITY</span>
+  </div>
 
-  <footer class="footer">VIROX SENSI PRO · KEY MANAGEMENT</footer>
+  <p class="note">
+    Each access key is valid for 3 minutes and can only be used once.
+    Keep your key private.
+  </p>
+
+</section>
+
+<!-- ALREADY USED SCREEN -->
+<section class="card hidden" id="usedScreen">
+
+  <div class="status error-status">
+    <span class="dot"></span>
+    SECURITY VERIFICATION
+  </div>
+
+  <div class="used-icon">!</div>
+
+  <h2 class="used-title">Link Already Used</h2>
+
+  <p class="used-desc">
+    This verification Link has already revealed a key.
+    Refreshing, reopening, or sharing the same URL cannot reveal another key.
+    Return to Steps to create a new verification Link.
+  </p>
+
+  <div class="used-note">
+    This verification link is permanently marked as USED.
+    A new verification link is required.
+  </div>
+
+  <button id="returnBtn" class="primary">
+    RETURN TO STEPS
+  </button>
+
+</section>
+
+<!-- INVALID LINK SCREEN -->
+<section class="card hidden" id="invalidScreen">
+
+  <div class="status error-status">
+    <span class="dot"></span>
+    SECURITY VERIFICATION
+  </div>
+
+  <div class="used-icon">!</div>
+
+  <h2 class="used-title">Invalid Verification Link</h2>
+
+  <p class="used-desc">
+    This verification link is invalid or expired.
+    Please return to Steps and obtain a new verification link.
+  </p>
+
+  <button id="invalidReturnBtn" class="primary">
+    RETURN TO STEPS
+  </button>
+
+</section>
+
+<footer class="footer">
+  VIROX SECURITY SYSTEM
+</footer>
+
 </main>
 
 <script>
-const GENERATE_ENDPOINT =
-"https://virox-key-backend.ayashsirimusic09.workers.dev/api/generate";
+"use strict";
+
+const API_BASE =
+"https://virox-key-backend.ayashsirimusic09.workers.dev";
+
+const CONTINUE_URL =
+"https://viroxsensipro.github.io/virox-continue-to-step/";
+
+const keyScreen = document.getElementById("keyScreen");
+const usedScreen = document.getElementById("usedScreen");
+const invalidScreen = document.getElementById("invalidScreen");
 
 const keyEl = document.getElementById("key");
 const messageEl = document.getElementById("message");
-const generateBtn = document.getElementById("generate");
 const copyBtn = document.getElementById("copy");
+const timerEl = document.getElementById("keyTimer");
+
+const returnBtn = document.getElementById("returnBtn");
+const invalidReturnBtn = document.getElementById("invalidReturnBtn");
 
 let currentKey = "";
-let timer = null;
+let countdownTimer = null;
+let revealStarted = false;
+
+function showScreen(screen) {
+  keyScreen.classList.add("hidden");
+  usedScreen.classList.add("hidden");
+  invalidScreen.classList.add("hidden");
+
+  screen.classList.remove("hidden");
+}
 
 function showMessage(message) {
   messageEl.textContent = message;
 }
 
-function startCooldown(seconds) {
-  if (timer) clearInterval(timer);
+function showUsedScreen() {
+  currentKey = "";
+  copyBtn.disabled = true;
+  showScreen(usedScreen);
+}
 
-  let left = Math.max(1, Number(seconds) || 60);
-  generateBtn.disabled = true;
+function showInvalidScreen() {
+  currentKey = "";
+  copyBtn.disabled = true;
+  showScreen(invalidScreen);
+}
 
-  const tick = () => {
-    generateBtn.textContent = `TRY AGAIN IN ${left}s`;
+function startKeyCountdown(seconds) {
+  if (countdownTimer) {
+    clearInterval(countdownTimer);
+  }
 
-    if (left <= 0) {
-      clearInterval(timer);
-      timer = null;
-      generateBtn.disabled = false;
-      generateBtn.textContent = "GENERATE NEW KEY";
+  let remaining = Math.max(0, Number(seconds) || 180);
+
+  timerEl.classList.remove("hidden");
+
+  function tick() {
+    if (remaining <= 0) {
+      clearInterval(countdownTimer);
+      countdownTimer = null;
+
+      currentKey = "";
+      keyEl.textContent = "KEY EXPIRED";
+      keyEl.classList.add("empty");
+      copyBtn.disabled = true;
+
+      timerEl.textContent = "Access key validity expired.";
+      showMessage("Your key has expired. Please request a new verification link.");
       return;
     }
 
-    left--;
-  };
+    const minutes = Math.floor(remaining / 60);
+    const secs = remaining % 60;
+
+    timerEl.textContent =
+      `KEY EXPIRES IN ${minutes}:${String(secs).padStart(2, "0")}`;
+
+    remaining--;
+  }
 
   tick();
-  if (left > 0) timer = setInterval(tick, 1000);
+  countdownTimer = setInterval(tick, 1000);
 }
 
-generateBtn.addEventListener("click", async () => {
-  generateBtn.disabled = true;
-  generateBtn.textContent = "GENERATING...";
+async function revealKey() {
+  if (revealStarted) return;
+  revealStarted = true;
+
+  const params = new URLSearchParams(window.location.search);
+  const token = params.get("token");
+
+  if (!token || !/^[a-f0-9]{64}$/i.test(token)) {
+    showInvalidScreen();
+    return;
+  }
+
+  showMessage("Verifying your secure link...");
   copyBtn.disabled = true;
-  showMessage("Contacting secure server...");
 
   try {
-    const response = await fetch(GENERATE_ENDPOINT, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json"
-      },
-      body: JSON.stringify({})
-    });
+    const response = await fetch(
+      API_BASE + "/api/verify/reveal",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        cache: "no-store",
+        body: JSON.stringify({ token })
+      }
+    );
 
-    const data = await response.json();
+    let data;
 
-    if (response.status === 429) {
-      showMessage("Please wait before generating another key.");
-      startCooldown(data.cooldownSeconds || 60);
+    try {
+      data = await response.json();
+    } catch {
+      throw new Error("Invalid server response.");
+    }
+
+    if (response.status === 410) {
+      showUsedScreen();
+      return;
+    }
+
+    if (response.status === 400 || response.status === 404) {
+      showInvalidScreen();
       return;
     }
 
     if (!response.ok || !data.success || !data.key) {
-      throw new Error(data.error || "Key generation failed.");
+      throw new Error(data.message || "Unable to reveal key.");
     }
 
     currentKey = data.key;
@@ -143,16 +507,26 @@ generateBtn.addEventListener("click", async () => {
 
     copyBtn.disabled = false;
 
-    showMessage("Key generated successfully. Copy your key now.");
+    showMessage("Access key revealed successfully. Copy your key now.");
 
-    startCooldown(data.cooldownSeconds || 60);
+    startKeyCountdown(data.validity_seconds || 180);
+
+    // Remove token from browser address bar after successful reveal.
+    // The server has already permanently consumed it.
+    window.history.replaceState(
+      {},
+      document.title,
+      window.location.pathname
+    );
 
   } catch (error) {
-    showMessage(error.message || "Unable to connect to key server.");
-    generateBtn.disabled = false;
-    generateBtn.textContent = "GENERATE NEW KEY";
+    console.error("Verification error:", error);
+    showMessage(
+      "Unable to connect to secure server. Please refresh and try again."
+    );
+    revealStarted = false;
   }
-});
+}
 
 copyBtn.addEventListener("click", async () => {
   if (!currentKey) return;
@@ -160,7 +534,7 @@ copyBtn.addEventListener("click", async () => {
   try {
     await navigator.clipboard.writeText(currentKey);
     showMessage("Key copied successfully. Now login to your app.");
-  } catch (error) {
+  } catch {
     const textArea = document.createElement("textarea");
     textArea.value = currentKey;
     document.body.appendChild(textArea);
@@ -170,12 +544,24 @@ copyBtn.addEventListener("click", async () => {
       document.execCommand("copy");
       showMessage("Key copied successfully.");
     } catch {
-      showMessage("Copy failed. Please select and copy the key manually.");
+      showMessage("Copy failed. Please copy manually.");
     }
 
     textArea.remove();
   }
 });
+
+returnBtn.addEventListener("click", () => {
+  window.location.href = CONTINUE_URL;
+});
+
+invalidReturnBtn.addEventListener("click", () => {
+  window.location.href = CONTINUE_URL;
+});
+
+// Automatically reveal key using the verification token.
+revealKey();
 </script>
+
 </body>
 </html>
